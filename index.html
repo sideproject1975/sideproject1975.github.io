@@ -1,1 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Interactive Poem — Review Copy</title>
 
+<style>
+:root {
+  color-scheme: light;
+  --ink: #24211f;
+  --muted: #665f58;
+  --paper: #faf8f3;
+  --accent: #5c4939;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+main {
+  max-width: 710px;
+  margin: auto;
+  padding: clamp(22px,5vw,60px) 25px 100px;
+}
+
+.top-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0 0 22px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #d8d0c6;
+}
+
+.top-navigation button {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 7px 0;
+  color: var(--muted);
+  font: 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.top-navigation button:hover,
+.top-navigation button.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.top-navigation button.active {
+  font-weight: 600;
+}
+
+.landing {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.eyebrow {
+  font: 12px system-ui,sans-serif;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: clamp(38px,7vw,66px);
+  line-height: 1.12;
+  font-weight: normal;
+  margin: .4em 0 .2em;
+}
+
+h2 {
+  font-size: clamp(30px,5vw,43px);
+  line-height: 1.2;
+  font-weight: normal;
+  margin: 0 0 .5em;
+}
+
+.poem-subtitle {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 17px;
+  margin: -.3em 0 1.2em;
+}
+
+.intro {
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.primary {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  padding: 13px 20px;
+  font: 15px system-ui,sans-serif;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.primary:hover {
+  background: #51483f;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 36px;
+  font: 13px system-ui,sans-serif;
+  color: var(--muted);
+}
+
+.toolbar button {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid #c6bfb6;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.poem {
+  font-size: clamp(18px,2.6vw,22px);
+  line-height: 1.3;
+}
+
+.stanza {
+  margin-bottom: 1.5em;
+}
+
+.change {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #9a7551;
+  outline-offset: 4px;
+}
+
+.hint {
+  font: 13px/1.6 system-ui,sans-serif;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.credit {
+  font: 12px/1.6 system-ui,sans-serif;
+  color: var(--muted);
+  margin-top: 38px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.about-page {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.about-page h1 {
+  font-size: clamp(34px,6vw,52px);
+  margin-bottom: 30px;
+}
+
+.about-page h3,
+.landing h3 {
+  font-size: 27px;
+  line-height: 1.3;
+  font-weight: normal;
+  margin: 38px 0 14px;
+}
+
+.about-page p {
+  margin: 0 0 20px;
+}
+
+.about-page a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.project-image {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#reading .project-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.image-attribution {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+.image-attribution a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-navigation {
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid #d8d0c6;
+}
+
+@media (max-width: 480px) {
+  .top-navigation {
+    gap: 8px 16px;
+    margin-bottom: 25px;
+  }
+
+  .top-navigation button {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<nav class="top-navigation" aria-label="Project navigation">
+
+<button data-page="landing" class="active" aria-current="page">
+Introduction
+</button>
+
+<button data-page="reading">
+Interactive Poem
+</button>
+
+<button data-page="about">
+Media Credits
+</button>
+
+</nav>
+
+<!-- INTRODUCTION -->
+
+<section id="landing" class="landing">
+
+<p class="eyebrow">An interactive poem</p>
+
+<h1>The Gods We Inherit</h1>
+
+<figure class="project-image">
+
+<img
+  src="landing.jpeg"
+  alt="A historical painting of the interior of a Gothic church at night."
+>
+
+<figcaption class="image-attribution">
+<em>The Interior of a Gothic Church by Night</em> (1636), Pieter Neefs the Elder.
+<a href="https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+Public Domain.
+</figcaption>
+
+</figure>
+
+<p class="intro">
+Inspired by Kaveh Akbar’s novel <em>Martyr!</em>,
+<em>The Gods We Inherit</em> explores the relationship between religious inheritance, identity, suffering, and the search for meaning. The poem considers what it means to inherit beliefs we did not choose and the struggle to reconcile those beliefs with our understanding of ourselves.
+</p>
+
+<p class="intro">
+This interactive hypermedia poem invites readers to participate in the construction of the poem and the creation of meaning. Throughout the poem, selected words can be changed, allowing language, imagery, and interpretation to shift with each choice. The religious text you select will also transform the accompanying scripture, instrumental music, and song title within the poem.
+</p>
+
+<p class="intro">
+There is no single path through this poetic experience. With 15 independent interactive selections, each offering four possible choices, <em>The Gods We Inherit</em> contains 1,073,741,824 unique variations. This figure is calculated using the fundamental counting principle (4<sup>15</sup>) and can be verified using any scientific calculator. If a reader were to experience one variation every minute, without stopping, it would take approximately 2,041 years to read every possible version. Each selection invites readers to participate in the creation of meaning, transforming a single poem into more than a billion possible poetic experiences.
+</p>
+
+<h3>Exploring the Project</h3>
+
+<p class="intro">
+<em>The Gods We Inherit</em> is an interactive literary experience consisting of two parts:
+</p>
+
+<p class="intro">
+<strong>Part I: Introduction</strong> — An overview of the project, its interactive nature, and the possibilities for discovering meaning through language.
+</p>
+
+<p class="intro">
+<strong>Part II: The Interactive Poem</strong> — An opportunity for readers to participate in the poetic process by selecting words and creating their own reading experience.
+</p>
+
+<p class="intro">
+<strong>
+Click “Begin Reading” to enter the poem. As you read, click or tap the underlined words to explore alternative selections and discover how your choices transform the poem.
+</strong>
+</p>
+
+<button class="primary" id="begin">
+Begin Reading
+</button>
+
+</section>
+
+<!-- INTERACTIVE POEM -->
+
+<section id="reading" class="hidden" aria-label="Interactive poem">
+
+<h2>
+The Gods We <button class="change" data-cycle="Inherit|Question|Reject|Create">Inherit</button>
+</h2>
+
+<p class="poem-subtitle">
+For Cyrus Shams, after <em>Martyr!</em> by Kaveh Akbar
+</p>
+
+<div class="toolbar">
+
+<button id="sound" aria-pressed="false">
+Music: off
+</button>
+
+<label for="volume">Volume</label>
+
+<input
+  id="volume"
+  type="range"
+  min="0"
+  max="100"
+  value="24"
+  aria-label="Music volume"
+>
+
+<button id="restart">Start over</button>
+
+</div>
+
+<p class="hint">
+Click or tap any underlined word to change it. The sacred text also changes the song title, scripture, and music. Music can be paused at any time.
+</p>
+
+<figure class="project-image">
+
+<img
+  src="poem.jpg"
+  alt="A cup of tea beside an open book and flowers, photographed by Feyza Daştan."
+>
+
+<figcaption class="image-attribution">
+<em>Close-up of a Cup of Coffee near the Books</em> (2022), photograph by Feyza Daştan.
+<a href="https://www.pexels.com/photo/close-up-of-a-cup-of-coffee-near-the-books-13012983/" target="_blank" rel="noopener noreferrer">Pexels</a>.
+Free to use under the
+<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
+</figcaption>
+
+</figure>
+
+<div class="poem">
+
+<div class="stanza">
+Two men stand before you,<br>
+one bearing his <button class="change" data-cycle="scars|memories|secrets|victories">scars</button>,
+</div>
+
+<div class="stanza">
+the other his <button class="change" data-cycle="wounds|desires|fears|sins">wounds</button>,<br>
+fresh and sweet.
+</div>
+
+<div class="stanza">
+Both have bled,<br>
+but only one continues<br>
+to bleed,
+</div>
+
+<div class="stanza">
+unable to move forward<br>
+as he picks at the past.
+</div>
+
+<div class="stanza">
+<button class="change" data-cycle="Healing|Suffering|Martyrdom|Forgiveness">Healing</button> is virtuous,<br>
+though not every wound<br>
+disappears.
+</div>
+
+<div class="stanza">
+Some become more visible<br>
+under the lights,
+</div>
+
+<div class="stanza">
+tender to the touch,<br>
+reminders of the journey.
+</div>
+
+<div class="stanza">
+A <button class="change" id="religion">Bible</button> beneath<br>
+family photographs.
+</div>
+
+<div class="stanza">
+Its cracked spine<br>
+holds <button class="change" data-cycle="generations|histories|secrets|strangers">generations</button><br>
+together.
+</div>
+
+<div class="stanza">
+Dates of birth,<br>
+baptisms,<br>
+jumping the broom,<br>
+going on to glory.
+</div>
+
+<div class="stanza">
+A grandmother sings<br>
+<em id="song-title">His Eye Is on the Sparrow,</em><br>
+but her good news<br>
+finds no place to rest.
+</div>
+
+<div class="stanza">
+A pot of hibiscus tea<br>
+rests on a cloth<br>
+beside a plate of cornbread.
+</div>
+
+<div class="stanza">
+You recite the <button class="change" data-cycle="prayers|lies|stories|promises">prayers</button><br>
+she taught you,<br>
+though you no longer <button class="change" data-cycle="believe|remember|surrender|belong">believe</button>.
+</div>
+
+<div class="stanza" id="scripture">
+Turn to Leviticus 18:22.<br>
+Thou shalt not lie<br>
+with mankind,<br>
+as with womankind.
+</div>
+
+<div class="stanza">
+The weight of this verse<br>
+makes you wonder<br>
+if your body inherited<br>
+a <button class="change" data-cycle="sin|truth|burden|gift">sin</button> that cannot<br>
+be repented for
+</div>
+
+<div class="stanza">
+or a life you have<br>
+no right to keep.
+</div>
+
+<div class="stanza">
+Let it live inside,<br>
+a womb of <button class="change" data-cycle="faith|doubt|fear|love">faith</button><br>
+you did not conceive<br>
+but are expected to bear,
+</div>
+
+<div class="stanza">
+like a child born<br>
+into the blood of belief,<br>
+expected to inherit<br>
+a <button class="change" data-cycle="God|myth|lie|dream">God</button> before knowing<br>
+their own name.
+</div>
+
+<div class="stanza">
+Can you wash<br>
+the blood of your mother<br>
+from your body?
+</div>
+
+<div class="stanza">
+Scrape at it<br>
+when it dries?
+</div>
+
+<div class="stanza">
+Carry it on your cross?<br>
+Wear it around your neck?
+</div>
+
+<div class="stanza">
+What, then,<br>
+becomes of <button class="change" data-cycle="freedom|salvation|belonging|happiness">freedom</button>?
+</div>
+
+<div class="stanza">
+Can you inherit it<br>
+like a <button class="change" data-cycle="heretic|prophet|believer|stranger">heretic</button>
+</div>
+
+<div class="stanza">
+who proclaims himself<br>
+<button class="change" data-cycle="an atheist|a sinner|a survivor|a poet">an atheist</button>?
+</div>
+
+<div class="stanza">
+What are you?
+</div>
+
+<div class="stanza">
+I can rewrite<br>
+your life in the margins<br>
+of this book,<br>
+but you still have to read.<br>
+And if I change the story,<br>
+you still must live it.
+</div>
+
+<div class="stanza">
+It's not your flesh,<br>
+but you wear it.
+</div>
+
+<div class="stanza">
+Carry it your entire life.
+</div>
+
+<div class="stanza">
+It would be shameful<br>
+to reject it,<br>
+so you drink it away,<br>
+but it's still there.
+</div>
+
+<div class="stanza">
+Then, you drug it,<br>
+and when it returns,<br>
+you wonder if dying<br>
+would give your life<br>
+more meaning.
+</div>
+
+<div class="stanza">
+The words of a poet<br>
+can soothe,<br>
+but the silence<br>
+of uncertainty<br>
+can kill.
+</div>
+
+<div class="stanza">
+Suffering doesn't<br>
+come with a trophy,<br>
+and martyrs will<br>
+someday be<br>
+forgotten,
+</div>
+
+<div class="stanza">
+but the truth<br>
+of who we are<br>
+lives long after<br>
+we fade.
+</div>
+
+<div class="stanza">
+Is heaven or hell<br>
+your destiny?<br>
+Martyrdom?<br>
+Nothing at all?<br>
+Or is all of it <button class="change" data-cycle="fiction|inheritance|salvation|truth">fiction</button>?
+</div>
+
+</div>
+
+<p class="credit">
+Scripture alternatives are poetic paraphrases, not verbatim translations. The Gita selection addresses desire, anger, and greed rather than homosexuality.
+</p>
+
+<div class="page-navigation">
+
+<button class="primary" id="open-about">
+Media Credits
+</button>
+
+</div>
+
+</section>
+
+<!-- MEDIA CREDITS -->
+
+<section id="about" class="about-page hidden" aria-label="Media Credits">
+
+<h1 tabindex="-1" id="about-heading">
+Media Credits
+</h1>
+
+<h3>Visual Art</h3>
+
+<p>
+Pieter Neefs the Elder. <em>The Interior of a Gothic Church by Night.</em> 1636. Oil on panel. Public domain.
+<a href="https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+</p>
+
+<p>
+Feyza Daştan. <em>Close-up of a Cup of Coffee near the Books.</em> 2022. Photograph.
+<a href="https://www.pexels.com/photo/close-up-of-a-cup-of-coffee-near-the-books-13012983/" target="_blank" rel="noopener noreferrer">Pexels</a>.
+Used under the
+<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
+</p>
+
+<h3>Instrumental Music</h3>
+
+<p>
+Martin, Civilla D., and Charles H. Gabriel. “His Eye Is on the Sparrow.” 1905.
+<a href="bible.mp3">Instrumental recording</a>.
+</p>
+
+<p>
+“Tala’ al-Badru ‘Alayna.” Traditional Islamic devotional song.
+<a href="quran.mp3">Instrumental recording</a>.
+</p>
+
+<p>
+“Hatikvah.”
+<a href="torah.mp3">Instrumental recording</a>.
+</p>
+
+<p>
+“Raghupati Raghava Raja Ram.” Traditional Hindu devotional song.
+<a href="gita.mp3">Instrumental recording</a>.
+</p>
+
+<h3>Scripture Note</h3>
+
+<p>
+The scripture passages appearing in the interactive poem are poetic paraphrases rather than complete, verbatim translations of the original religious texts. The Bhagavad Gita excerpt concerns desire, anger, and greed rather than homosexuality.
+</p>
+
+<div class="page-navigation">
+
+<button class="primary" id="return-to-poem">
+Return to the Poem
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<audio
+  id="music-player"
+  src="bible.mp3"
+  preload="auto"
+  loop
+  playsinline
+></audio>
+
+<script>
+(function () {
+
+  "use strict";
+
+  const base = new URL("./", window.location.href);
+
+  const options = [
+    {
+      book: "Bible",
+      song: "His Eye Is on the Sparrow,",
+      src: new URL("bible.mp3", base).href,
+      scripture:
+        "Turn to Leviticus 18:22.<br>" +
+        "Thou shalt not lie<br>" +
+        "with mankind,<br>" +
+        "as with womankind."
+    },
+    {
+      book: "Quran",
+      song: "Tala’ al-Badru ‘Alayna,",
+      src: new URL("quran.mp3", base).href,
+      scripture:
+        "Turn to Al-A'raf 7:81.<br>" +
+        "You approach men<br>" +
+        "with desire<br>" +
+        "instead of women."
+    },
+    {
+      book: "Torah",
+      song: "Hatikvah,",
+      src: new URL("torah.mp3", base).href,
+      scripture:
+        "Turn to Leviticus 20:13.<br>" +
+        "If a man lies<br>" +
+        "with another man<br>" +
+        "as with a woman."
+    },
+    {
+      book: "Bhagavad Gita",
+      song: "Raghupati Raghava Raja Ram,",
+      src: new URL("gita.mp3", base).href,
+      scripture:
+        "Turn to Chapter 16, verse 21.<br>" +
+        "Desire, anger, and greed<br>" +
+        "are the three gates<br>" +
+        "leading to destruction."
+    }
+  ];
+
+  const sections = {
+    landing: document.getElementById("landing"),
+    reading: document.getElementById("reading"),
+    about: document.getElementById("about")
+  };
+
+  const religionButton = document.getElementById("religion");
+  const songTitle = document.getElementById("song-title");
+  const scripture = document.getElementById("scripture");
+  const sound = document.getElementById("sound");
+  const volume = document.getElementById("volume");
+  const audio = document.getElementById("music-player");
+
+  let religion = 0;
+  let enabled = true;
+  let playing = false;
+  let pending = false;
+  let playbackToken = 0;
+  let readingPosition = 0;
+  let currentPage = "landing";
+
+  function getVolume() {
+    return Number(volume.value) / 100;
+  }
+
+  audio.volume = getVolume();
+
+  function updateSoundButton(state) {
+
+    const labels = {
+      playing: "Music: on",
+      loading: "Music: loading...",
+      blocked: "Tap to enable music",
+      error: "Music unavailable — retry",
+      off: "Music: off"
+    };
+
+    sound.textContent = labels[state] || labels.off;
+
+    sound.setAttribute(
+      "aria-pressed",
+      state === "playing" ? "true" : "false"
+    );
+  }
+
+  function refresh() {
+
+    const selected = options[religion];
+
+    religionButton.textContent = selected.book;
+    songTitle.textContent = selected.song;
+    scripture.innerHTML = selected.scripture;
+
+  }
+
+  function pauseMusic() {
+
+    playbackToken++;
+    audio.pause();
+
+    playing = false;
+    pending = false;
+
+    updateSoundButton("off");
+
+  }
+
+  function playSelected(restartTrack = false) {
+
+    if (!enabled || currentPage !== "reading") {
+      return;
+    }
+
+    const selected = options[religion];
+    const token = ++playbackToken;
+
+    const changingTrack = audio.src !== selected.src;
+
+    if (changingTrack || restartTrack || audio.error) {
+
+      audio.pause();
+      audio.src = selected.src;
+      audio.load();
+
+    }
+
+    audio.loop = true;
+    audio.volume = getVolume();
+
+    playing = false;
+    pending = true;
+
+    updateSoundButton("loading");
+
+    function playbackSucceeded() {
+
+      if (token !== playbackToken) {
+        return;
+      }
+
+      if (!enabled || currentPage !== "reading") {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      pending = false;
+
+      updateSoundButton("playing");
+
+    }
+
+    function playbackFailed(error) {
+
+      if (token !== playbackToken) {
+        return;
+      }
+
+      audio.pause();
+
+      playing = false;
+      pending = false;
+
+      if (error && error.name === "NotAllowedError") {
+        updateSoundButton("blocked");
+      } else {
+        updateSoundButton("error");
+      }
+
+    }
+
+    try {
+
+      const playback = audio.play();
+
+      if (playback && typeof playback.then === "function") {
+
+        playback
+          .then(playbackSucceeded)
+          .catch(playbackFailed);
+
+      } else {
+
+        playbackSucceeded();
+
+      }
+
+    } catch (error) {
+
+      playbackFailed(error);
+
+    }
+
+  }
+
+  function startMusic() {
+
+    if (
+      enabled &&
+      currentPage === "reading" &&
+      !playing &&
+      !pending
+    ) {
+
+      playSelected();
+
+    }
+
+  }
+
+  function updateNavigation(page) {
+
+    document.querySelectorAll("[data-page]").forEach(
+      function (button) {
+
+        const selected = button.dataset.page === page;
+
+        button.classList.toggle("active", selected);
+
+        if (selected) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+
+      }
+    );
+
+  }
+
+  function showPage(page, restoreReadingPosition = false) {
+
+    if (!Object.prototype.hasOwnProperty.call(sections, page)) {
+      page = "landing";
+    }
+
+    if (currentPage === "reading" && page !== "reading") {
+
+      readingPosition = window.scrollY;
+
+    }
+
+    Object.keys(sections).forEach(function (name) {
+
+      sections[name].classList.toggle(
+        "hidden",
+        name !== page
+      );
+
+    });
+
+    currentPage = page;
+
+    if (page === "reading") {
+
+      if (enabled) {
+        playSelected();
+      }
+
+    } else {
+
+      pauseMusic();
+
+    }
+
+    updateNavigation(page);
+
+    history.replaceState(null, "", "#" + page);
+
+    if (page === "reading" && restoreReadingPosition) {
+
+      window.scrollTo(0, readingPosition);
+
+    } else {
+
+      window.scrollTo(0, 0);
+
+    }
+
+    if (page === "about") {
+
+      document.getElementById("about-heading").focus({
+        preventScroll: true
+      });
+
+    }
+
+  }
+
+  document.querySelectorAll("[data-cycle]").forEach(
+    function (element) {
+
+      const words = element.dataset.cycle.split("|");
+
+      let index = 0;
+
+      element.addEventListener("click", function () {
+
+        index = (index + 1) % words.length;
+        element.textContent = words[index];
+
+        startMusic();
+
+      });
+
+    }
+  );
+
+  religionButton.addEventListener("click", function () {
+
+    playbackToken++;
+    audio.pause();
+
+    playing = false;
+    pending = false;
+
+    religion = (religion + 1) % options.length;
+
+    refresh();
+
+    if (enabled) {
+
+      playSelected(true);
+
+    } else {
+
+      audio.src = options[religion].src;
+      audio.load();
+
+      updateSoundButton("off");
+
+    }
+
+  });
+
+  sound.addEventListener("click", function () {
+
+    if (playing || pending) {
+
+      enabled = false;
+      pauseMusic();
+
+    } else {
+
+      enabled = true;
+      playSelected();
+
+    }
+
+  });
+
+  volume.addEventListener("input", function () {
+
+    audio.volume = getVolume();
+
+  });
+
+  audio.addEventListener("error", function () {
+
+    if (
+      enabled &&
+      currentPage === "reading" &&
+      audio.error
+    ) {
+
+      playing = false;
+      pending = false;
+
+      updateSoundButton("error");
+
+    }
+
+  });
+
+  document.querySelectorAll("[data-page]").forEach(
+    function (button) {
+
+      button.addEventListener("click", function () {
+
+        showPage(
+          button.dataset.page,
+          button.dataset.page === "reading"
+        );
+
+      });
+
+    }
+  );
+
+  document.getElementById("begin").addEventListener(
+    "click",
+    function () {
+
+      showPage("reading");
+
+    }
+  );
+
+  document.getElementById("open-about").addEventListener(
+    "click",
+    function () {
+
+      showPage("about");
+
+    }
+  );
+
+  document.getElementById("return-to-poem").addEventListener(
+    "click",
+    function () {
+
+      showPage("reading", true);
+
+    }
+  );
+
+  document.getElementById("restart").addEventListener(
+    "click",
+    function () {
+
+      pauseMusic();
+
+      window.location.hash = "landing";
+      window.location.reload();
+
+    }
+  );
+
+  function openLinkedPage() {
+
+    const page = window.location.hash.slice(1);
+
+    showPage(page);
+
+  }
+
+  window.addEventListener(
+    "hashchange",
+    openLinkedPage
+  );
+
+  window.addEventListener("pagehide", pauseMusic);
+
+  refresh();
+  openLinkedPage();
+
+})();
+</script>
+
+</body>
+</html>
