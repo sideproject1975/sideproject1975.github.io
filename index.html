@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Interactive Poem — Review Copy</title>
+<title>The Gods We Inherit</title>
 
 <style>
 :root {
@@ -184,33 +184,11 @@ a:focus-visible {
   display: none !important;
 }
 
-.about-page {
-  font-size: 19px;
-  line-height: 1.75;
-}
-
-.about-page h1 {
-  font-size: clamp(34px,6vw,52px);
-  margin-bottom: 30px;
-}
-
-.about-page h3,
 .landing h3 {
   font-size: 27px;
   line-height: 1.3;
   font-weight: normal;
   margin: 38px 0 14px;
-}
-
-.about-page p {
-  margin: 0 0 20px;
-}
-
-.about-page a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
 }
 
 .project-image {
@@ -246,12 +224,6 @@ a:focus-visible {
   text-underline-offset: 3px;
 }
 
-.page-navigation {
-  margin-top: 38px;
-  padding-top: 25px;
-  border-top: 1px solid #d8d0c6;
-}
-
 @media (max-width: 480px) {
   .top-navigation {
     gap: 8px 16px;
@@ -284,10 +256,6 @@ Introduction
 Interactive Poem
 </button>
 
-<button data-page="about">
-Media Credits
-</button>
-
 </nav>
 
 <!-- INTRODUCTION -->
@@ -314,8 +282,7 @@ Public Domain.
 </figure>
 
 <p class="intro">
-Inspired by Kaveh Akbar’s novel <em>Martyr!</em>,
-<em>The Gods We Inherit</em> explores the relationship between religious inheritance, identity, suffering, and the search for meaning. The poem considers what it means to inherit beliefs we did not choose and the struggle to reconcile those beliefs with our understanding of ourselves.
+Inspired by Kaveh Akbar’s novel <em>Martyr!</em>, <em>The Gods We Inherit</em> explores the relationship between religious inheritance, identity, suffering, and the search for meaning. The poem considers what it means to inherit beliefs we did not choose and the struggle to reconcile those beliefs with our understanding of ourselves.
 </p>
 
 <p class="intro">
@@ -621,74 +588,6 @@ Or is all of it <button class="change" data-cycle="fiction|inheritance|salvation
 Scripture alternatives are poetic paraphrases, not verbatim translations. The Gita selection addresses desire, anger, and greed rather than homosexuality.
 </p>
 
-<div class="page-navigation">
-
-<button class="primary" id="open-about">
-Media Credits
-</button>
-
-</div>
-
-</section>
-
-<!-- MEDIA CREDITS -->
-
-<section id="about" class="about-page hidden" aria-label="Media Credits">
-
-<h1 tabindex="-1" id="about-heading">
-Media Credits
-</h1>
-
-<h3>Visual Art</h3>
-
-<p>
-Pieter Neefs the Elder. <em>The Interior of a Gothic Church by Night.</em> 1636. Oil on panel. Public domain.
-<a href="https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
-</p>
-
-<p>
-Feyza Daştan. <em>Close-up of a Cup of Coffee near the Books.</em> 2022. Photograph.
-<a href="https://www.pexels.com/photo/close-up-of-a-cup-of-coffee-near-the-books-13012983/" target="_blank" rel="noopener noreferrer">Pexels</a>.
-Used under the
-<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
-</p>
-
-<h3>Instrumental Music</h3>
-
-<p>
-Martin, Civilla D., and Charles H. Gabriel. “His Eye Is on the Sparrow.” 1905.
-<a href="bible.mp3">Instrumental recording</a>.
-</p>
-
-<p>
-“Tala’ al-Badru ‘Alayna.” Traditional Islamic devotional song.
-<a href="quran.mp3">Instrumental recording</a>.
-</p>
-
-<p>
-“Hatikvah.”
-<a href="torah.mp3">Instrumental recording</a>.
-</p>
-
-<p>
-“Raghupati Raghava Raja Ram.” Traditional Hindu devotional song.
-<a href="gita.mp3">Instrumental recording</a>.
-</p>
-
-<h3>Scripture Note</h3>
-
-<p>
-The scripture passages appearing in the interactive poem are poetic paraphrases rather than complete, verbatim translations of the original religious texts. The Bhagavad Gita excerpt concerns desire, anger, and greed rather than homosexuality.
-</p>
-
-<div class="page-navigation">
-
-<button class="primary" id="return-to-poem">
-Return to the Poem
-</button>
-
-</div>
-
 </section>
 
 </main>
@@ -753,8 +652,7 @@ Return to the Poem
 
   const sections = {
     landing: document.getElementById("landing"),
-    reading: document.getElementById("reading"),
-    about: document.getElementById("about")
+    reading: document.getElementById("reading")
   };
 
   const religionButton = document.getElementById("religion");
@@ -794,6 +692,7 @@ Return to the Poem
       "aria-pressed",
       state === "playing" ? "true" : "false"
     );
+
   }
 
   function refresh() {
@@ -856,309 +755,4 @@ Return to the Poem
         return;
       }
 
-      playing = true;
-      pending = false;
-
-      updateSoundButton("playing");
-
-    }
-
-    function playbackFailed(error) {
-
-      if (token !== playbackToken) {
-        return;
-      }
-
-      audio.pause();
-
-      playing = false;
-      pending = false;
-
-      if (error && error.name === "NotAllowedError") {
-        updateSoundButton("blocked");
-      } else {
-        updateSoundButton("error");
-      }
-
-    }
-
-    try {
-
-      const playback = audio.play();
-
-      if (playback && typeof playback.then === "function") {
-
-        playback
-          .then(playbackSucceeded)
-          .catch(playbackFailed);
-
-      } else {
-
-        playbackSucceeded();
-
-      }
-
-    } catch (error) {
-
-      playbackFailed(error);
-
-    }
-
-  }
-
-  function startMusic() {
-
-    if (
-      enabled &&
-      currentPage === "reading" &&
-      !playing &&
-      !pending
-    ) {
-
-      playSelected();
-
-    }
-
-  }
-
-  function updateNavigation(page) {
-
-    document.querySelectorAll("[data-page]").forEach(
-      function (button) {
-
-        const selected = button.dataset.page === page;
-
-        button.classList.toggle("active", selected);
-
-        if (selected) {
-          button.setAttribute("aria-current", "page");
-        } else {
-          button.removeAttribute("aria-current");
-        }
-
-      }
-    );
-
-  }
-
-  function showPage(page, restoreReadingPosition = false) {
-
-    if (!Object.prototype.hasOwnProperty.call(sections, page)) {
-      page = "landing";
-    }
-
-    if (currentPage === "reading" && page !== "reading") {
-
-      readingPosition = window.scrollY;
-
-    }
-
-    Object.keys(sections).forEach(function (name) {
-
-      sections[name].classList.toggle(
-        "hidden",
-        name !== page
-      );
-
-    });
-
-    currentPage = page;
-
-    if (page === "reading") {
-
-      if (enabled) {
-        playSelected();
-      }
-
-    } else {
-
-      pauseMusic();
-
-    }
-
-    updateNavigation(page);
-
-    history.replaceState(null, "", "#" + page);
-
-    if (page === "reading" && restoreReadingPosition) {
-
-      window.scrollTo(0, readingPosition);
-
-    } else {
-
-      window.scrollTo(0, 0);
-
-    }
-
-    if (page === "about") {
-
-      document.getElementById("about-heading").focus({
-        preventScroll: true
-      });
-
-    }
-
-  }
-
-  document.querySelectorAll("[data-cycle]").forEach(
-    function (element) {
-
-      const words = element.dataset.cycle.split("|");
-
-      let index = 0;
-
-      element.addEventListener("click", function () {
-
-        index = (index + 1) % words.length;
-        element.textContent = words[index];
-
-        startMusic();
-
-      });
-
-    }
-  );
-
-  religionButton.addEventListener("click", function () {
-
-    playbackToken++;
-    audio.pause();
-
-    playing = false;
-    pending = false;
-
-    religion = (religion + 1) % options.length;
-
-    refresh();
-
-    if (enabled) {
-
-      playSelected(true);
-
-    } else {
-
-      audio.src = options[religion].src;
-      audio.load();
-
-      updateSoundButton("off");
-
-    }
-
-  });
-
-  sound.addEventListener("click", function () {
-
-    if (playing || pending) {
-
-      enabled = false;
-      pauseMusic();
-
-    } else {
-
-      enabled = true;
-      playSelected();
-
-    }
-
-  });
-
-  volume.addEventListener("input", function () {
-
-    audio.volume = getVolume();
-
-  });
-
-  audio.addEventListener("error", function () {
-
-    if (
-      enabled &&
-      currentPage === "reading" &&
-      audio.error
-    ) {
-
-      playing = false;
-      pending = false;
-
-      updateSoundButton("error");
-
-    }
-
-  });
-
-  document.querySelectorAll("[data-page]").forEach(
-    function (button) {
-
-      button.addEventListener("click", function () {
-
-        showPage(
-          button.dataset.page,
-          button.dataset.page === "reading"
-        );
-
-      });
-
-    }
-  );
-
-  document.getElementById("begin").addEventListener(
-    "click",
-    function () {
-
-      showPage("reading");
-
-    }
-  );
-
-  document.getElementById("open-about").addEventListener(
-    "click",
-    function () {
-
-      showPage("about");
-
-    }
-  );
-
-  document.getElementById("return-to-poem").addEventListener(
-    "click",
-    function () {
-
-      showPage("reading", true);
-
-    }
-  );
-
-  document.getElementById("restart").addEventListener(
-    "click",
-    function () {
-
-      pauseMusic();
-
-      window.location.hash = "landing";
-      window.location.reload();
-
-    }
-  );
-
-  function openLinkedPage() {
-
-    const page = window.location.hash.slice(1);
-
-    showPage(page);
-
-  }
-
-  window.addEventListener(
-    "hashchange",
-    openLinkedPage
-  );
-
-  window.addEventListener("pagehide", pauseMusic);
-
-  refresh();
-  openLinkedPage();
-
-})();
-</script>
-
-</body>
-</html>
+      playing
