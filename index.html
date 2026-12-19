@@ -54,14 +54,20 @@ main {
   cursor: pointer;
 }
 
-.top-navigation button:hover,
-.top-navigation button.active {
+.top-navigation button:hover {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 .top-navigation button.active {
+  color: var(--ink);
   font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+.top-navigation button:focus-visible {
+  outline: 3px solid #9a7551;
+  outline-offset: 4px;
 }
 
 .landing {
@@ -98,6 +104,13 @@ h2 {
   color: var(--muted);
   font-size: 17px;
   margin: -.3em 0 1.2em;
+}
+
+.essay-subtitle {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--muted);
+  margin: -18px 0 30px !important;
 }
 
 .intro {
@@ -162,7 +175,9 @@ h2 {
   text-align: left;
 }
 
-button:focus-visible,
+.change:focus-visible,
+.toolbar button:focus-visible,
+.primary:focus-visible,
 a:focus-visible {
   outline: 3px solid #9a7551;
   outline-offset: 4px;
@@ -184,11 +199,51 @@ a:focus-visible {
   display: none !important;
 }
 
+.about-page {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.about-page h1 {
+  font-size: clamp(34px,6vw,52px);
+  margin-bottom: 30px;
+}
+
+.about-page h3,
 .landing h3 {
   font-size: 27px;
   line-height: 1.3;
   font-weight: normal;
   margin: 38px 0 14px;
+}
+
+.about-page p {
+  margin: 0 0 20px;
+}
+
+.about-page blockquote {
+  margin: 24px 0;
+  padding: 12px 20px;
+  border-left: 3px solid var(--accent);
+  background: rgba(92,73,57,.05);
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.about-page blockquote p {
+  margin: 0;
+}
+
+.about-page a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.about-page a:hover {
+  color: var(--ink);
 }
 
 .project-image {
@@ -224,6 +279,64 @@ a:focus-visible {
   text-underline-offset: 3px;
 }
 
+.book-cover {
+  float: right;
+  width: 180px;
+  max-width: 38%;
+  margin: 5px 0 16px 22px;
+}
+
+.book-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-cover figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.essay-opening {
+  display: flow-root;
+}
+
+.works-cited {
+  margin-top: 38px;
+  margin-bottom: 38px;
+}
+
+.works-cited p {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.works-cited .source-note {
+  padding-left: 0;
+  text-indent: 0;
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.page-navigation {
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid #d8d0c6;
+}
+
+#about .page-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 @media (max-width: 480px) {
   .top-navigation {
     gap: 8px 16px;
@@ -232,6 +345,16 @@ a:focus-visible {
 
   .top-navigation button {
     font-size: 12px;
+  }
+
+  .book-cover {
+    width: 120px;
+    max-width: 38%;
+    margin: 5px 0 12px 15px;
+  }
+
+  .book-cover figcaption {
+    font-size: 11px;
   }
 }
 
@@ -246,14 +369,20 @@ a:focus-visible {
 <body>
 <main>
 
+<!-- TOP NAVIGATION -->
+
 <nav class="top-navigation" aria-label="Project navigation">
 
-<button data-page="landing" class="active" aria-current="page">
+<button id="nav-landing" data-page="landing" class="active" aria-current="page">
 Introduction
 </button>
 
-<button data-page="reading">
+<button id="nav-reading" data-page="reading">
 Interactive Poem
+</button>
+
+<button id="nav-about" data-page="about">
+Behind the Project
 </button>
 
 </nav>
@@ -270,7 +399,7 @@ Interactive Poem
 
 <img
   src="landing.jpeg"
-  alt="A historical painting of the interior of a Gothic church at night."
+  alt="A historical painting of the interior of a Gothic church at night, with vaulted arches and illuminated architectural details."
 >
 
 <figcaption class="image-attribution">
@@ -296,7 +425,7 @@ There is no single path through this poetic experience. With 15 independent inte
 <h3>Exploring the Project</h3>
 
 <p class="intro">
-<em>The Gods We Inherit</em> is an interactive literary experience consisting of two parts:
+<em>The Gods We Inherit</em> is an interactive literary experience consisting of three parts:
 </p>
 
 <p class="intro">
@@ -308,8 +437,16 @@ There is no single path through this poetic experience. With 15 independent inte
 </p>
 
 <p class="intro">
+<strong>Part III: Behind the Project: Creating an Audience</strong> — A critical essay exploring the literary inspirations, personal experiences, rhetorical theories, and creative processes that informed the development of the interactive poem.
+</p>
+
+<p class="intro">
+Readers are encouraged to explore all three parts to gain a fuller understanding of the project and the relationship between reading, writing, and discovery. The navigation menu at the top of each page allows readers to move freely between the three parts.
+</p>
+
+<p class="intro">
 <strong>
-Click “Begin Reading” to enter the poem. As you read, click or tap the underlined words to explore alternative selections and discover how your choices transform the poem.
+Click “Begin Reading” to enter the poem. As you read, click or tap the underlined words to explore alternative selections and discover how your choices transform the poem. At the end of the poem, select “Behind the Project: Creating an Audience” to continue to the final part of the project.
 </strong>
 </p>
 
@@ -588,9 +725,413 @@ Or is all of it <button class="change" data-cycle="fiction|inheritance|salvation
 Scripture alternatives are poetic paraphrases, not verbatim translations. The Gita selection addresses desire, anger, and greed rather than homosexuality.
 </p>
 
+<div class="page-navigation">
+
+<p class="intro">
+Continue to Part III to explore the literary inspirations, personal experiences, and rhetorical theories behind the creation of this interactive poem.
+</p>
+
+<button class="primary" id="open-about">
+Behind the Project: Creating an Audience
+</button>
+
+</div>
+
+</section>
+
+<!-- BEHIND THE PROJECT -->
+
+<section id="about" class="about-page hidden" aria-label="Behind the Project">
+
+<p class="eyebrow">The Gods We Inherit</p>
+
+<h1 tabindex="-1" id="about-heading">
+Behind the Project: Creating an Audience
+</h1>
+
+<p class="essay-subtitle">
+A Critical Essay
+</p>
+
+<figure class="project-image">
+
+<img
+  src="btp%20%281%29.jpeg"
+  alt="An open notebook with handwritten notes and a pen."
+>
+
+<figcaption class="image-attribution">
+<em>Open Notebook with Handwritten Notes and Pen</em>, photograph by Max Grakov.
+<a href="https://www.pexels.com/photo/34079281/" target="_blank" rel="noopener noreferrer">Pexels</a>.
+Free to use under the
+<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
+</figcaption>
+
+</figure>
+
+<div class="essay-opening">
+
+<figure class="book-cover">
+
+<img
+  src="akbar.jpg"
+  alt="Book cover of Martyr! by Kaveh Akbar"
+>
+
+<figcaption>
+<em>Martyr!</em> (2024)<br>
+Kaveh Akbar
+</figcaption>
+
+</figure>
+
+<h2>The Gods We Inherit: Discovering Meaning Through Interactive Poetry</h2>
+
+<p>
+What happens when the words of a poem are no longer fixed on the page? Can readers discover new meanings by changing the words of a poem themselves? These questions became central to the development of <em>The Gods We Inherit</em>, an original poem I wrote, inspired by my reading of Kaveh Akbar’s novel <em>Martyr!</em>. The poem examines the relationship between inherited religious beliefs, identity, suffering, and the search for meaning. Through images of family photographs, sacred texts, blood, and wounds, it asks what happens when the beliefs we inherit come into conflict with who we are.
+</p>
+
+<p>
+For my final project, I developed the poem into an interactive hypermedia experience. Readers can change selected words, including words in the title, and choose among four religious texts that bring corresponding changes to scripture, song titles, and instrumental music. The poem’s structure remains intact, but its language can take on new meanings through the reader’s choices. Drawing on my reading of Akbar, Walter J. Ong, Ann E. Berthoff, and two digital literary projects, I argue that reading, like writing, is a process of discovery. Through writing, we can discover things about ourselves, our experiences, and our ideas that we may not have understood before. Through reading, we can discover connections between the words of others and our own lives. My interactive poem makes that process visible by allowing readers to participate in the construction of meaning while I, as the poet, retain control over the possibilities offered.
+</p>
+
+</div>
+
+<p>
+Cyrus Shams, the main character in Akbar’s novel, is a young bisexual poet trying to understand the meaning of life, death, and suffering. Although I wrote this poem as an imagined conversation with Cyrus, its questions are also meant for readers who may not be familiar with the novel.
+</p>
+
+<p>The following is the poem in its initial form.</p>
+
+<div class="poem">
+
+<h3>The Gods We Inherit</h3>
+
+<p><em>For Cyrus Shams, After Martyr! by Kaveh Akbar</em></p>
+
+<p>Two men stand before you,<br>
+one bearing his scars,</p>
+
+<p>the other his wounds,<br>
+fresh and sweet.</p>
+
+<p>Both have bled,<br>
+but only one continues<br>
+to bleed,</p>
+
+<p>unable to move forward<br>
+as he picks at the past.</p>
+
+<p>Healing is virtuous,<br>
+though not every wound<br>
+disappears.</p>
+
+<p>Some become more visible<br>
+under the lights,</p>
+
+<p>tender to the touch,<br>
+reminders of the journey.</p>
+
+<p>A Bible beneath<br>
+family photographs.<br>
+Its cracked spine<br>
+holds generations<br>
+together.</p>
+
+<p>Dates of birth,<br>
+baptisms,<br>
+jumping the broom,<br>
+going on to glory.</p>
+
+<p>A grandmother sings<br>
+His Eye Is on the Sparrow,<br>
+but her good news<br>
+finds no place to rest.</p>
+
+<p>A pot of hibiscus tea<br>
+rests on a cloth<br>
+beside a plate of cornbread.</p>
+
+<p>You recite the prayers<br>
+she taught you,<br>
+though you no longer believe.</p>
+
+<p>Turn to Leviticus 18:22.<br>
+Thou shalt not lie<br>
+with mankind,<br>
+as with womankind.</p>
+
+<p>The weight of this verse<br>
+makes you wonder<br>
+if your body inherited<br>
+a sin that cannot<br>
+be repented for<br>
+or a life you have<br>
+no right to keep.</p>
+
+<p>Let it live inside,<br>
+a womb of faith<br>
+you did not conceive<br>
+but are expected to bear,</p>
+
+<p>like a child born<br>
+into the blood of belief,<br>
+expected to inherit<br>
+a God before knowing<br>
+their own name.</p>
+
+<p>Can you wash<br>
+the blood of your mother<br>
+from your body?</p>
+
+<p>Scrape at it<br>
+when it dries?</p>
+
+<p>Carry it on your cross?<br>
+Wear it around your neck?</p>
+
+<p>What, then,<br>
+becomes of freedom?</p>
+
+<p>Can you inherit it<br>
+like a heretic<br>
+who proclaims himself<br>
+an atheist?</p>
+
+<p>What are you?</p>
+
+<p>I can rewrite<br>
+your life in the margins<br>
+of this book,<br>
+but you still have to read.<br>
+And if I change the story,<br>
+you still must live it.</p>
+
+<p>It's not your flesh,<br>
+but you wear it.</p>
+
+<p>Carry it your entire life.</p>
+
+<p>It would be shameful<br>
+to reject it,<br>
+so you drink it away,<br>
+but it's still there.</p>
+
+<p>Then, you drug it,<br>
+and when it returns,<br>
+you wonder if dying<br>
+would give your life<br>
+more meaning.</p>
+
+<p>The words of a poet<br>
+can soothe,<br>
+but the silence<br>
+of uncertainty<br>
+can kill.</p>
+
+<p>Suffering doesn't<br>
+come with a trophy,<br>
+and martyrs will<br>
+someday be<br>
+forgotten,</p>
+
+<p>but the truth<br>
+of who we are<br>
+lives long after<br>
+we fade.</p>
+
+<p>Is heaven or hell<br>
+your destiny?<br>
+Martyrdom?<br>
+Nothing at all?<br>
+Or is all of it fiction?</p>
+
+</div>
+
+<p>
+In <em>Martyr!</em>, Cyrus is a young bisexual poet searching for meaning in his life and in the deaths of others. The novel opens with his uncertainty about whether a flickering light bulb is a sign from God or an ordinary occurrence. What he wants is “Clarification” (Akbar 3). His uncertainty raises a question about the relationship between an experience and the meaning we assign to it. I recognized aspects of myself in Cyrus, despite our differences in age, culture, and religious traditions. We are both queer poets who have wrestled with inherited beliefs, identity, suffering, and the search for meaning. I approach these questions from a different stage of life. My experiences with bullying, religious condemnation, questioning inherited beliefs, illness, and confronting my own mortality inform my poetic response to Cyrus.
+</p>
+
+<p>
+Walter J. Ong’s essay “The Writer’s Audience Is Always a Fiction” helped me think about the relationship between the poet and the reader. Ong explains that writers imagine an audience and that actual readers assume roles within the worlds writers create. He writes, “A reader has to play the role in which the author has cast him” (12). When I wrote the original version of <em>The Gods We Inherit</em>, I imagined Cyrus as my audience. Although Cyrus is a fictional character, imagining him as the person to whom I was speaking helped shape the language and questions of the poem. Rather than offering definitive answers, I wanted to establish a conversation between two poets whose lives, though different, intersect through shared questions about existence.
+</p>
+
+<p>
+The use of the second person in the poem allows that conversation to extend beyond Cyrus. The question “Can you wash / the blood of your mother / from your body?” invites readers to consider their own relationships with inheritance. Blood becomes an image of something received before we have the ability to choose it. The questions that follow ask whether that inheritance can be removed or whether it must be carried throughout life. Although I originally imagined Cyrus as the person being addressed, readers who recognize their own experiences in these questions can also occupy that role. Readers who encountered the original poem can now compare their first reading with the experience of interacting with the new version. I encourage them to read the original poem and consider whether their understanding of it changes as they interact with its language.
+</p>
+
+<p>
+Ann E. Berthoff’s <em>The Making of Meaning</em> provides another theoretical foundation for the project. In her discussion of composition, Berthoff writes, “Meanings don’t just happen: we make them; we find and form them” (69). Her understanding of writing as a process of making meaning has influenced how I understand reading as well. Rather than assuming that meaning is fixed and waiting to be uncovered, I began to consider how readers discover relationships through their encounters with language. Berthoff also asks, “How does it change your meaning if you put it this way?” (71). This question is particularly relevant to my interactive poem because readers can examine how changing a single word affects the meaning of a line or stanza.
+</p>
+
+<p>
+Berthoff’s discussion of ambiguity, perspective, and context further influenced my understanding of the relationship between reading and the making of meaning. If meaning is not predetermined but is continually formed and reformed through our experiences and encounters with language, then ambiguity becomes an opportunity for discovery rather than a problem that must be resolved. I wanted to preserve that ambiguity in <em>The Gods We Inherit</em>. The interactive selections are not intended to lead readers toward a correct interpretation of the poem. Instead, they encourage readers to consider how changes in language and context can influence their understanding of religious belief, suffering, identity, and freedom. In this sense, the poem becomes a space in which readers can participate in the process of making meaning that Berthoff describes.
+</p>
+
+<p>
+My experience interacting with <em>Reading on Reading: Ecologies of Reading</em>, a collaborative artistic research project by Emma Cocker, Cordula Daus, and Lena Séraphin, reinforced this idea. The website challenged my understanding of what it means to read. Rather than following a predetermined sequence, I was able to discover different elements depending on the choices I made. Another reader might follow a different path and encounter something entirely different. After reviewing my project proposal, my professor encouraged me to examine the connection between this experience and my reading of <em>Martyr!</em>. In reflecting on that inquiry, I began to consider the similarities and differences between these two experiences and how each required my active participation as a reader.
+</p>
+
+<p>
+While the words of Akbar’s novel remained fixed on the page, the meanings I discovered were influenced by my own experiences, memories, and perspective. I entered the novel as a reader but found myself engaging with Cyrus as a poet whose questions about existence intersected with my own. In contrast, my experience with <em>Reading Ecologies</em> allowed my choices to influence not only how I interpreted the material but also what material I encountered. These two experiences informed the development of <em>The Gods We Inherit</em>. I wanted to create a poem in which readers could participate in both the arrangement of language and the discovery of meaning. Just as I brought my own experiences to Akbar’s novel, readers bring their own experiences to my poem, but they are also given the opportunity to alter selected elements of the text itself.
+</p>
+
+<p>
+The opening scene of <em>Martyr!</em> provides an example of how meaning can change even when the object of interpretation remains the same. Cyrus’s uncertainty about the flickering light bulb is not necessarily a question about what he sees but about what significance he should assign to what he sees. Is it an ordinary occurrence or a form of divine communication? The light bulb itself does not have to change for its meaning to change. This distinction became important to my interactive poem. Although readers can change selected words, the discovery of meaning does not depend solely on those changes. Two readers encountering the exact same version of the poem may arrive at entirely different interpretations because of the experiences and perspectives they bring to it.
+</p>
+
+<p>
+To me, the beauty of poetry lies in the ability to experiment with language, time, meaning, and many other elements. I was introduced to the creative possibilities of interactive hypermedia literature through a presentation of Rae White’s interactive poem <em>How to Haunt</em> and the digital storytelling tool Twine. I was fascinated by the way words could change and create different experiences for readers. The experience reminded me of <em>Ghostwriter</em>, a PBS television show I watched as a child in which words appeared on the screen and helped a group of children solve mysteries. I was fascinated by the way language seemed to come alive. Encountering White’s poem brought back that same fascination.
+</p>
+
+<p>
+My original plan was to use Twine, an open-source tool for creating interactive, nonlinear stories, to allow readers to change selected words throughout <em>The Gods We Inherit</em> and discover how those changes influenced its meaning. However, as I continued developing the project, I began exploring possibilities beyond my initial concept. I wanted readers to be able to change not only individual words but also religious texts, corresponding scripture, song titles, and instrumental music. I also wanted to incorporate visual artwork that reflected the themes of the poem. I eventually moved beyond my original Twine concept and developed a dedicated webpage hosted through GitHub Pages, a service that allows users to publish websites directly from their code. The development of the project became an experience of discovery in itself. Rather than beginning with a complete vision of the finished work, I discovered new creative possibilities through the process of creating it.
+</p>
+
+<p>
+The completed poem contains fifteen independent interactive selections, each offering four possible choices. Using the fundamental counting principle, four raised to the fifteenth power produces 1,073,741,824 possible configurations. If a reader experienced one configuration every minute without stopping, it would take approximately 2,041 years to encounter them all. These configurations do not necessarily represent a billion distinct interpretations. Rather, they demonstrate the number of arrangements available within a single poem. Although I determine which words can change and what their alternatives will be, readers determine which combinations they encounter and how they interpret them.
+</p>
+
+<p>
+I do not believe that a poem has to be complex to be meaningful. Some readers may enjoy exploring many different versions of the poem, while others may find meaning in changing only one word or leaving the poem as it is. My intention is not to make the poem more difficult to understand but to give readers more opportunities to explore its meaning. Each reader can decide how much they want to engage with the interactive elements.
+</p>
+
+<p>
+This relationship between author control and reader participation also returns me to Ong’s understanding of the audience. Although readers are given the freedom to make choices within the poem, that freedom exists within a structure I have created. I determine which words can be changed, which alternatives are available, and which elements remain fixed. In this respect, I continue to construct a role for the reader. However, I cannot determine what meanings readers will discover within that role. Their interpretations may extend beyond anything I imagined when writing the poem. The interactive experience therefore becomes a negotiation between the intentions of the poet and the discoveries of the reader.
+</p>
+
+<p>
+The title itself demonstrates how these choices can influence a reading of the poem. Readers can change <em>The Gods We Inherit</em> to <em>The Gods We Question</em>, <em>The Gods We Reject</em>, or <em>The Gods We Create</em>. Each alternative changes the relationship between the individual and religious belief. Inheritance suggests something passed down to us, while questioning suggests uncertainty or examination. Rejection introduces the possibility of refusing what we have inherited, and creation suggests the possibility of forming something new. The rest of the poem does not have to change for the title to influence how a reader understands it.
+</p>
+
+<p>
+Another example appears in the lines “Healing is virtuous, / though not every wound / disappears.” Readers can replace healing with suffering, martyrdom, or forgiveness. Each word introduces a different understanding of what is considered virtuous. Describing healing as virtuous places value on recovery, while describing suffering or martyrdom as virtuous raises questions about the value we assign to pain. These questions connect to Cyrus’s search for meaning in <em>Martyr!</em> and to the later assertion in my poem that “Suffering doesn’t / come with a trophy.” By changing the earlier word, readers can discover different relationships between these passages without changing the structure of the poem.
+</p>
+
+<p>
+The religious text selection extends this experiment beyond individual words. Readers can choose a Bible, Quran, Torah, or Gita, and the corresponding scripture, song title, and instrumental music change. The Bible, for example, appears beneath family photographs, connecting religious belief with family history and cultural traditions. Changing the sacred text invites readers to reconsider the relationship between those traditions and the questions of identity raised in the poem. The scripture selections are poetic paraphrases rather than verbatim translations, and the Gita passage addresses desire, anger, and greed rather than homosexuality. The alternatives are not intended to suggest that these religious traditions are identical. Instead, they allow readers to encounter different contexts through which the poem’s questions can be considered.
+</p>
+
+<p>
+As someone relatively new to rhetorical studies, my engagement with composition and rhetorical theory has introduced me to new ways of adding layers of meaning and complexity to my writing process and creative expression. As a poet, I have long used imagery, metaphor, symbolism, and word choice to create layers of meaning in my work. Studying rhetoric has encouraged me to think more about the role readers play in creating meaning. In addition to considering what I want to express through a poem, I am now giving more thought to what readers might discover through their own experiences with it.
+</p>
+
+<p>
+My experiences reading <em>Martyr!</em> and interacting with <em>Reading Ecologies</em> have also expanded my understanding of what it means to read. Whether encountering a printed novel or navigating an interactive digital work, the reader participates in the making of meaning. Through the creation of <em>The Gods We Inherit</em>, I have been able to bring these experiences together and explore their rhetorical implications through my own creative practice. What began as an imagined conversation between Cyrus and me has become a conversation that includes the reader. Ong’s theory helps explain how I imagined an audience and created a role for the reader, while Berthoff’s understanding of discovery helps explain what can happen when readers explore the possibilities of language within that role. I retain control over the available words, but the reader participates in determining their arrangement and meaning.
+</p>
+
+<p>
+The beliefs and traditions we inherit can influence our identities, but they do not necessarily have to define who we become. Through this poem, I ask whether we can separate who we are from what we have been taught to believe and whether we can find meaning outside those inherited beliefs. My intention is not to provide definitive answers but to invite readers to consider what they have inherited, what they might reject, and what they have the freedom to create.
+</p>
+
+<!-- WORKS CITED -->
+
+<div class="works-cited">
+
+<h3>Works Cited</h3>
+
+<p>
+Akbar, Kaveh. <em>Martyr!</em> Alfred A. Knopf, 2024.
+</p>
+
+<p>
+Berthoff, Ann E. <em>The Making of Meaning: Metaphors, Models, and Maxims for Writing Teachers.</em> Boynton/Cook Publishers, 1981.
+</p>
+
+<p>
+Cocker, Emma, Cordula Daus, and Lena Séraphin. “Reading on Reading: Ecologies of Reading.” <em>Research Catalogue</em>, 2020,
+<a href="https://www.researchcatalogue.net/view/618624/618625">https://www.researchcatalogue.net/view/618624/618625</a>.
+</p>
+
+<p>
+Ong, Walter J. “The Writer’s Audience Is Always a Fiction.” <em>PMLA</em>, vol. 90, no. 1, 1975, pp. 9–21.
+</p>
+
+<p>
+<em>Twine</em>.
+<a href="https://twinery.org/">https://twinery.org/</a>.
+</p>
+
+<p>
+White, Rae. “How to Haunt.” <em>Going Down Swinging</em>, 28 Apr. 2021,
+<a href="https://goingdownswinging.org.au/archives/how-to-haunt/">https://goingdownswinging.org.au/archives/how-to-haunt/</a>.
+</p>
+
+<p>
+<em>The Bhagavad Gita.</em> Chapter 16, verse 21.
+</p>
+
+<p>
+<em>The Bible.</em> King James Version, Leviticus 18:22.
+</p>
+
+<p>
+<em>The Clear Quran.</em> Translated by Mustafa Khattab, Al-A'raf 7:81.
+</p>
+
+<p>
+Daştan, Feyza. <em>Close-up of a Cup of Coffee near the Books.</em> 28 July 2022. Photograph. <em>Pexels</em>,
+<a href="https://www.pexels.com/photo/close-up-of-a-cup-of-coffee-near-the-books-13012983/" target="_blank" rel="noopener noreferrer">https://www.pexels.com/photo/close-up-of-a-cup-of-coffee-near-the-books-13012983/</a>.
+Used under the
+<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
+</p>
+
+<p>
+Grakov, Max. <em>Open Notebook with Handwritten Notes and Pen.</em> Photograph. <em>Pexels</em>,
+<a href="https://www.pexels.com/photo/34079281/" target="_blank" rel="noopener noreferrer">https://www.pexels.com/photo/34079281/</a>.
+Used under the
+<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
+</p>
+
+<p>
+“Hatikvah.” Instrumental recording. <em>The Gods We Inherit</em>,
+<a href="torah.mp3" target="_blank" rel="noopener noreferrer">Audio recording</a>.
+</p>
+
+<p>
+Martin, Civilla D., and Charles H. Gabriel. “His Eye Is on the Sparrow.” 1905. Instrumental recording. <em>The Gods We Inherit</em>,
+<a href="bible.mp3" target="_blank" rel="noopener noreferrer">Audio recording</a>.
+</p>
+
+<p>
+Neefs, Pieter, the Elder. <em>The Interior of a Gothic Church by Night.</em> 1636. Oil on panel. <em>Wikimedia Commons</em>,
+<a href="https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg</a>.
+Public Domain.
+</p>
+
+<p>
+“Raghupati Raghava Raja Ram.” Traditional Hindu devotional song. Instrumental recording. <em>The Gods We Inherit</em>,
+<a href="gita.mp3" target="_blank" rel="noopener noreferrer">Audio recording</a>.
+</p>
+
+<p>
+“Tala’ al-Badru ‘Alayna.” Traditional Islamic devotional song. Instrumental recording. <em>The Gods We Inherit</em>,
+<a href="quran.mp3" target="_blank" rel="noopener noreferrer">Audio recording</a>.
+</p>
+
+<p>
+<em>The Torah.</em> Leviticus 20:13.
+</p>
+
+<p class="source-note">
+The scripture passages appearing in the interactive poem are poetic paraphrases rather than complete, verbatim translations of the original religious texts.
+</p>
+
+</div>
+
+<div class="page-navigation">
+
+<button class="primary" id="return-to-poem">
+Return to the Poem
+</button>
+
+</div>
+
 </section>
 
 </main>
+
+<!-- MUSIC PLAYER -->
 
 <audio
   id="music-player"
@@ -652,7 +1193,8 @@ Scripture alternatives are poetic paraphrases, not verbatim translations. The Gi
 
   const sections = {
     landing: document.getElementById("landing"),
-    reading: document.getElementById("reading")
+    reading: document.getElementById("reading"),
+    about: document.getElementById("about")
   };
 
   const religionButton = document.getElementById("religion");
@@ -671,7 +1213,9 @@ Scripture alternatives are poetic paraphrases, not verbatim translations. The Gi
   let currentPage = "landing";
 
   function getVolume() {
+
     return Number(volume.value) / 100;
+
   }
 
   audio.volume = getVolume();
@@ -708,6 +1252,7 @@ Scripture alternatives are poetic paraphrases, not verbatim translations. The Gi
   function pauseMusic() {
 
     playbackToken++;
+
     audio.pause();
 
     playing = false;
@@ -726,12 +1271,15 @@ Scripture alternatives are poetic paraphrases, not verbatim translations. The Gi
     const selected = options[religion];
     const token = ++playbackToken;
 
-    const changingTrack = audio.src !== selected.src;
+    const changingTrack =
+      audio.src !== selected.src;
 
     if (changingTrack || restartTrack || audio.error) {
 
       audio.pause();
+
       audio.src = selected.src;
+
       audio.load();
 
     }
@@ -755,4 +1303,341 @@ Scripture alternatives are poetic paraphrases, not verbatim translations. The Gi
         return;
       }
 
-      playing
+      playing = true;
+      pending = false;
+
+      updateSoundButton("playing");
+
+    }
+
+    function playbackFailed(error) {
+
+      if (token !== playbackToken) {
+        return;
+      }
+
+      audio.pause();
+
+      playing = false;
+      pending = false;
+
+      if (error && error.name === "NotAllowedError") {
+
+        updateSoundButton("blocked");
+
+      } else {
+
+        updateSoundButton("error");
+
+      }
+
+    }
+
+    try {
+
+      const playback = audio.play();
+
+      if (playback && typeof playback.then === "function") {
+
+        playback
+          .then(playbackSucceeded)
+          .catch(playbackFailed);
+
+      } else {
+
+        playbackSucceeded();
+
+      }
+
+    } catch (error) {
+
+      playbackFailed(error);
+
+    }
+
+  }
+
+  function startMusic() {
+
+    if (
+      enabled &&
+      currentPage === "reading" &&
+      !playing &&
+      !pending
+    ) {
+
+      playSelected();
+
+    }
+
+  }
+
+  function resumeMusic() {
+
+    if (enabled && currentPage === "reading") {
+
+      playSelected();
+
+    }
+
+  }
+
+  function updateNavigation(page) {
+
+    document.querySelectorAll("[data-page]").forEach(
+      function (button) {
+
+        const selected = button.dataset.page === page;
+
+        button.classList.toggle("active", selected);
+
+        if (selected) {
+
+          button.setAttribute("aria-current", "page");
+
+        } else {
+
+          button.removeAttribute("aria-current");
+
+        }
+
+      }
+    );
+
+  }
+
+  function showPage(page, restoreReadingPosition = false) {
+
+    if (!Object.prototype.hasOwnProperty.call(sections, page)) {
+
+      page = "landing";
+
+    }
+
+    if (currentPage === "reading" && page !== "reading") {
+
+      readingPosition = window.scrollY;
+
+    }
+
+    Object.keys(sections).forEach(function (name) {
+
+      sections[name].classList.toggle(
+        "hidden",
+        name !== page
+      );
+
+    });
+
+    currentPage = page;
+
+    if (page === "reading") {
+
+      resumeMusic();
+
+    } else {
+
+      pauseMusic();
+
+    }
+
+    updateNavigation(page);
+
+    history.replaceState(null, "", "#" + page);
+
+    if (page === "reading") {
+
+      if (restoreReadingPosition) {
+
+        window.scrollTo(0, readingPosition);
+
+      } else {
+
+        window.scrollTo(0, 0);
+
+      }
+
+    } else {
+
+      window.scrollTo(0, 0);
+
+    }
+
+    if (page === "about") {
+
+      document.getElementById("about-heading").focus({
+        preventScroll: true
+      });
+
+    }
+
+  }
+
+  document.querySelectorAll("[data-cycle]").forEach(
+    function (element) {
+
+      const words = element.dataset.cycle.split("|");
+
+      let index = 0;
+
+      element.addEventListener("click", function () {
+
+        index = (index + 1) % words.length;
+
+        element.textContent = words[index];
+
+        startMusic();
+
+      });
+
+    }
+  );
+
+  religionButton.addEventListener("click", function () {
+
+    playbackToken++;
+
+    audio.pause();
+
+    playing = false;
+    pending = false;
+
+    religion = (religion + 1) % options.length;
+
+    refresh();
+
+    if (enabled) {
+
+      playSelected(true);
+
+    } else {
+
+      audio.src = options[religion].src;
+
+      audio.load();
+
+      updateSoundButton("off");
+
+    }
+
+  });
+
+  sound.addEventListener("click", function () {
+
+    if (playing || pending) {
+
+      enabled = false;
+
+      pauseMusic();
+
+    } else {
+
+      enabled = true;
+
+      playSelected();
+
+    }
+
+  });
+
+  volume.addEventListener("input", function () {
+
+    audio.volume = getVolume();
+
+  });
+
+  audio.addEventListener("error", function () {
+
+    if (
+      enabled &&
+      currentPage === "reading" &&
+      audio.error
+    ) {
+
+      playing = false;
+      pending = false;
+
+      updateSoundButton("error");
+
+    }
+
+  });
+
+  document.querySelectorAll("[data-page]").forEach(
+    function (button) {
+
+      button.addEventListener("click", function () {
+
+        showPage(
+          button.dataset.page,
+          button.dataset.page === "reading"
+        );
+
+      });
+
+    }
+  );
+
+  document.getElementById("begin").addEventListener(
+    "click",
+    function () {
+
+      showPage("reading");
+
+    }
+  );
+
+  document.getElementById("open-about").addEventListener(
+    "click",
+    function () {
+
+      showPage("about");
+
+    }
+  );
+
+  document.getElementById("return-to-poem").addEventListener(
+    "click",
+    function () {
+
+      showPage("reading", true);
+
+    }
+  );
+
+  document.getElementById("restart").addEventListener(
+    "click",
+    function () {
+
+      pauseMusic();
+
+      window.location.hash = "landing";
+      window.location.reload();
+
+    }
+  );
+
+  function openLinkedPage() {
+
+    const page = window.location.hash.slice(1);
+
+    showPage(page);
+
+  }
+
+  window.addEventListener(
+    "hashchange",
+    openLinkedPage
+  );
+
+  window.addEventListener("pagehide", pauseMusic);
+
+  refresh();
+
+  openLinkedPage();
+
+})();
+</script>
+
+</body>
+</html>
